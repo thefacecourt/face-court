@@ -1,3 +1,4 @@
+import { env } from '../lib/env.js';
 import { timingSafeEqual, createHash, randomUUID } from 'node:crypto';
 import { validDate } from '../lib/rules.js';
 import { readDay, updateDay, days, json } from '../lib/db.js';
@@ -5,7 +6,7 @@ const hash = s => createHash('sha256').update(String(s)).digest();
 export default async req => {
   if (req.method !== 'POST') return json({ error: 'Not allowed' }, 405);
   const x = await req.json().catch(() => ({}));
-  const pw = process.env.ADMIN_PASSWORD;
+  const pw = env('ADMIN_PASSWORD');
   if (!pw || !timingSafeEqual(hash(x.password), hash(pw))) return json({ error: 'Wrong password' }, 401);
   const mins = t => { const m = /^(\d\d):(\d\d)$/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
   if (x.action === 'block') {

@@ -1,9 +1,10 @@
+import { env } from './env.js';
 import { R, clash } from './rules.js';
 import { updateDay } from './db.js';
 export async function paystack(path, body) {
   const res = await fetch('https://api.paystack.co' + path, {
     method: body ? 'POST' : 'GET',
-    headers: { authorization: 'Bearer ' + process.env.PAYSTACK_SECRET_KEY, 'content-type': 'application/json' },
+    headers: { authorization: 'Bearer ' + env('PAYSTACK_SECRET_KEY'), 'content-type': 'application/json' },
     body: body && JSON.stringify(body)
   });
   return res.json();

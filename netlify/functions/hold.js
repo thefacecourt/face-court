@@ -1,3 +1,4 @@
+import { env } from '../lib/env.js';
 import { randomUUID } from 'node:crypto';
 import { R, slots, interval, validDate } from '../lib/rules.js';
 import { updateDay, json } from '../lib/db.js';
@@ -23,10 +24,10 @@ export default async req => {
     callback_url: new URL('/', req.url).href
   }).catch(e => ({ message: e.message }));
   if (!pay?.status) {
-    console.error('Paystack refused:', pay?.message, '| key set:', !!process.env.PAYSTACK_SECRET_KEY);
+    console.error('Paystack refused:', pay?.message, '| key set:', !!env('PAYSTACK_SECRET_KEY'));
     await updateDay(d.date, list => { const i = list.findIndex(b => b.reference === reference); if (i >= 0) list.splice(i, 1); return {}; });
     // While testing (no key or a test key), show the reason on screen so it can be fixed from a phone.
-    const key = process.env.PAYSTACK_SECRET_KEY || '';
+    const key = env('PAYSTACK_SECRET_KEY') || '';
     const why = !key ? ' Reason: PAYSTACK_SECRET_KEY is not set on this site.'
       : !key.startsWith('sk_live_') ? ` Reason: ${key.startsWith('sk_test_') ? '' : 'the key does not start with sk_test_. '}${pay?.message || 'no reply from Paystack'}` : '';
     return json({ error: 'Payment could not start. Please try again.' + why }, 502);
