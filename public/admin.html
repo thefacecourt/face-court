@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bookings</title>
+<style>body{font:16px system-ui;margin:0 auto;max-width:520px;padding:20px;background:#fffdf9;color:#3a2628}input,button{font:inherit;padding:10px;margin:4px 0;width:100%;box-sizing:border-box;border:1px solid #d8b9b0;border-radius:8px}button{background:#9b5560;color:#fff}li{margin:12px 0;border-top:1px solid #eee;padding-top:8px}ul{list-style:none;padding:0}</style></head><body>
+<h1>My bookings</h1>
+<label>Password<input id="pw" type="password"></label><button id="load">Show bookings</button>
+<h2>Block time I'm not available</h2>
+<label>Date<input id="date" type="date"></label><label>From (leave empty for whole day)<input id="from" type="time"></label><label>To<input id="to" type="time"></label>
+<button id="block">Block</button><p id="msg" role="status"></p><ul id="list"></ul>
+<script>
+const $=id=>document.getElementById(id), t=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+async function call(extra){$('msg').textContent='Loading…';
+const r=await fetch('/api/admin',{method:'POST',body:JSON.stringify({password:$('pw').value,...extra})}).then(r=>r.json()).catch(()=>({error:'Could not connect'}));
+$('msg').textContent=r.error||(r.bookings.length?'':'Nothing booked or blocked yet.');if(r.error)return;
+$('list').replaceChildren(...r.bookings.map(b=>{const li=document.createElement('li'),p=document.createElement('p'),btn=document.createElement('button');p.style.whiteSpace='pre-line';
+p.textContent=b.status==='block'?`${b.date} BLOCKED ${t(b.from)}–${b.to>=1440?'24:00':t(b.to)}`:`${b.date} ${b.time} – ${b.name}\n${b.service}, ${b.clients} client(s)\n${b.location} ${b.address}\n${b.notes}${b.extra?'\nExtra GH₵'+b.extra+' due':''}${b.status==='conflict'?'\n⚠ PAID, but the time clashes. Contact this client.':''}\nRef: ${b.reference}`;
+btn.textContent=b.status==='block'?'Unblock':'Cancel booking';btn.onclick=()=>{if(confirm('Are you sure?'))call({action:'remove',date:b.date,reference:b.reference})};li.append(p,btn);return li}))}
+$('load').onclick=()=>call({});$('block').onclick=()=>call({action:'block',date:$('date').value,from:$('from').value,to:$('to').value});
+</script></body></html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="THE FACE COURT, makeup artistry in Accra, Ghana. Where Beauty Rules.">
+<link rel="icon" href="img/mark.png">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>The Face Court</title>
+<meta name="claude:search" content="Website for THE FACE COURT, a makeup artistry brand in Accra, Ghana. Visitors browse services and prices, read booking policies and send an appointment request on WhatsApp. Ivory and rose gold with arched photo frames.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+/* Layout: a "court" of arched frames; plum bands for brand moments, blush for reading */
+:root{--ivory:#fbf7ee;--paper:#fffdf8;--rose:#b76e79;--deep:#9a5560;--petal:#f4e3da;--line:#e3c5bc;--ink:#3d2529;--muted:#75595c;
+--metal:linear-gradient(135deg,#f0cdc2,#dca79d 45%,#f3d6cc 70%,#d59b93);
+--display:Georgia,Gelasio,serif;--body:Georgia,Gelasio,serif;--label:Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.7 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ivory);z-index:30}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,8vw,6.2rem)}
+h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+h3{font-size:1.45rem}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:20px;min-width:0;align-items:flex-start}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ivory);color:var(--ink);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap}
+.logo{font-family:var(--display);letter-spacing:.14em;text-decoration:none;font-size:1.05rem}
+nav{display:flex;gap:24px;font-size:.93rem;font-weight:400}
+nav a{text-decoration:none;padding-block:6px}
+nav a:hover{color:var(--deep)}
+#menu{display:none;background:none;border:1px solid var(--rose);color:var(--ink);font:400 .95rem var(--body);padding:6px 16px;border-radius:99px;cursor:pointer}
+@media(max-width:860px){#menu{display:block}nav{display:none;width:100%;flex-direction:column;gap:4px;padding-bottom:14px}nav.open{display:flex}}
+section{padding-block:clamp(64px,9vw,112px)}
+.dark{background:var(--petal)}
+.hero{background:var(--ivory)}
+.paper{background:var(--paper)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,96px);align-items:center}
+.two>*{min-width:0}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--deep);color:var(--paper);border:1px solid var(--deep);border-radius:99px;padding:12px 28px;font:400 1rem var(--body);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.line{background:none;color:var(--ink)}
+.btn.line:hover{background:var(--petal)}
+.photo{margin:0;width:100%;aspect-ratio:4/5;background:var(--metal);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--ink);text-align:center}
+.photo span{padding:16px;font-size:.9rem;display:flex;flex-direction:column;gap:2px}
+.photo b{font:400 1.5rem var(--display)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch{border-radius:999px 999px 6px 6px}
+.frame{width:100%;max-width:440px;justify-self:center;border:1px solid var(--rose);padding:12px;border-radius:999px 999px 10px 10px}
+.slogan{font:italic 400 clamp(1.3rem,2.4vw,1.7rem) var(--display);color:var(--deep)}
+.hero{padding-block:clamp(48px,7vw,88px)}
+.lead{font-size:1.14rem;max-width:34em}
+.head{display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center;margin-bottom:48px}
+.head p{max-width:36em;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 28px}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.cards{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .photo{margin-bottom:8px}
+.cat{color:var(--deep);font-weight:500;font-size:.95rem}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.price{font:600 1.5rem var(--display);font-variant-numeric:lining-nums}
+.card .btn{padding:8px 20px}
+.home{background:var(--petal);border-radius:14px;padding:clamp(22px,4vw,48px);margin-block:56px;grid-template-columns:2fr 3fr;align-items:start}
+@media(max-width:760px){.home{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+caption{text-align:left;font:400 1.2rem var(--display);padding-bottom:8px}
+td{padding:11px 0;border-top:1px solid var(--line);vertical-align:top}
+td+td{text-align:right;font-weight:500;color:var(--deep);padding-left:12px}
+.notes{margin:0;padding-left:18px;font-size:.95rem}
+.quote{font:italic 400 clamp(1.7rem,3.6vw,2.7rem)/1.3 var(--display);text-wrap:balance}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--paper);color:var(--ink);padding:clamp(20px,3.5vw,36px);border-radius:14px}
+label{display:flex;flex-direction:column;gap:5px;font-size:.92rem;font-weight:500;min-width:0}
+.full{grid-column:1/-1}
+label[hidden],#send[hidden],#pay[hidden],#copyreq[hidden]{display:none}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+input,select,textarea{width:100%;min-width:0;font:400 1rem var(--body);padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.msg{font-size:.95rem;font-weight:500;color:#9b1c3b}
+.msg:empty{display:none}
+.deposit{background:var(--paper);border:1px solid var(--rose);border-radius:12px;padding:20px;width:100%}
+.number{font:600 1.7rem var(--display);color:var(--deep);user-select:all;font-variant-numeric:lining-nums}
+.copy{background:none;border:1px solid currentColor;color:inherit;border-radius:99px;padding:5px 16px;font:400 .9rem var(--body);cursor:pointer}
+.pol{columns:2 320px;column-gap:56px}
+.pol article{break-inside:avoid;padding-block:20px;border-top:1px solid var(--line)}
+.pol h3{margin-bottom:10px}
+.pol ul{margin:0;padding-left:18px}
+.center{text-align:center;align-items:center}
+footer{background:var(--metal);padding-block:56px 32px}
+footer .slogan{color:var(--ink)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+.fgrid div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.fgrid h3{font-size:1.1rem;color:var(--ink);margin-bottom:6px}
+.copyright{margin-top:40px;font-size:.88rem;text-align:center;opacity:.8}
+h1,h2,h3,caption,.number,.price{font-family:var(--display);font-weight:400}
+h1,h2{letter-spacing:-.01em}
+.slogan,.quote{font-weight:400}
+.logo,footer .logo{font:700 1.05rem var(--display);letter-spacing:.2em}
+nav a,#menu,.hero .slogan{font-family:var(--label);font-style:normal;font-weight:400;text-transform:uppercase;letter-spacing:.14em}
+nav a,#menu{font-size:.8rem}
+.hero .slogan{font-size:.9rem;letter-spacing:.24em}
+@media(max-width:1060px){#menu{display:block}nav{display:none;width:100%;flex-direction:column;gap:4px;padding-bottom:14px}nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo img{width:auto;height:44px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="logo" href="#home"><img src="img/mark.png" alt="">THE FACE COURT</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#artist">Head Artist</a><a href="#services">Services</a><a href="#booking">Booking</a><a href="#policies">Policies</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section class="dark hero" id="home"><div class="wrap two"><div class="stack">
+<p class="slogan">THE FACE COURT — Where Beauty Rules.</p><h1>Beauty, Curated.</h1><p>Accra, Ghana</p>
+<p class="lead">THE FACE COURT is a professional makeup artistry brand. Every look is shaped around your features, your style and your occasion.</p>
+<div class="btns"><a class="btn" href="#booking">Book an Appointment</a><a class="btn line" href="#services">Explore Services</a></div></div>
+<div class="frame"><figure class="photo arch" id="photo-1"><img src="img/p1.jpg" alt="THE FACE COURT logo"></figure></div></div></section>
+
+<section id="about"><div class="wrap two"><div class="frame"><figure class="photo arch" id="photo-2"><img src="img/p2.jpg" alt="THE FACE COURT logo"></figure></div>
+<div class="stack"><h2>Where Every Face Gets Its Own Moment.</h2>
+<p>THE FACE COURT is where every face gets its own moment.</p>
+<p>The Face Court is a makeup brand for people who want their makeup to feel like them, just done really well. Whether you want something soft or you want to go all out, we take time to understand the look you want and work from there.</p>
+<p class="slogan">Because beauty is not one-size-fits-all.</p></div></div></section>
+
+<section class="paper" id="artist"><div class="wrap two"><div class="stack">
+<h2>The Artist Behind THE FACE COURT.</h2><h3>Meet Lydia Anna Clottey</h3><p class="cat">Founder &amp; Head Makeup Artist</p>
+<p>Behind THE FACE COURT is Lydia Anna Clottey, a passionate makeup artist inspired by beauty, creativity and self-expression.</p>
+<p>She believes makeup should enhance natural features, celebrate individuality and complement each client’s personal style, never change who they are. With creativity, patience and attention to detail, Lydia creates personalised looks that make every client feel confident, comfortable and beautiful.</p>
+<p>Through THE FACE COURT, her vision is to offer more than makeup. It is to create a beauty experience where every face is celebrated and every detail matters.</p></div>
+<div class="frame"><figure class="photo arch" id="photo-3"><img src="img/p3.jpg" alt="Head Artist portrait"></figure></div></div></section>
+
+<section id="services"><div class="wrap">
+<div class="head"><h2>Choose Your Court.</h2><p>Explore our range of makeup services, thoughtfully curated to complement your features, personal style and occasion.</p></div>
+<div class="cards">
+<article class="card"><figure class="photo arch" id="photo-4"><img src="img/p4.jpg" alt="Soft glam with glossy lips"></figure><h3>TFC Soft Luxe Glam</h3><p class="cat">Soft Glam</p><p>A soft, effortless and beautiful makeup look that enhances natural features while maintaining a soft finish.</p>
+<div class="foot"><p class="price">GH₵350</p><a class="btn line book" href="#booking" data-service="TFC Soft Luxe Glam">Book this</a></div></article>
+<article class="card"><figure class="photo arch" id="photo-5"><img src="img/p5.jpg" alt="Full glam with gold and blue eye makeup"></figure><h3>TFC Ultra Full Glam</h3><p class="cat">Full Glam</p><p>A more defined makeup look for clients who love bold colours and looks that enhance their natural features.</p>
+<div class="foot"><p class="price">GH₵450</p><a class="btn line book" href="#booking" data-service="TFC Ultra Full Glam">Book this</a></div></article>
+<article class="card"><figure class="photo arch" id="photo-6"><img src="img/p6.jpg" alt="Graduation photoshoot makeup"></figure><h3>Photoshoot Makeup</h3><p>Professional makeup designed to complement photography, lighting and the creative direction of a photoshoot.</p>
+<div class="foot"><p class="price">GH₵400</p><a class="btn line book" href="#booking" data-service="Photoshoot Makeup">Book this</a></div></article>
+</div>
+<article class="home two"><div class="stack"><figure class="photo arch" id="photo-7"><img src="img/p7.jpg" alt="Makeup cases packed for a home service"></figure></div>
+<div class="stack"><h3 style="font-size:2rem">TFC Ultra Luxe Home</h3><p class="cat">Home-Service Experience</p>
+<p>Enjoy professional makeup artistry from the comfort of your preferred location. A personalised experience for individuals, groups and bridal parties.</p>
+<table><caption>Regular Home Service</caption><tr><td>1–2 clients</td><td>GH₵1,000 per person</td></tr><tr><td>More than 2 clients</td><td>GH₵850 per person</td></tr></table>
+<table><caption>Bridal Party: Bridesmaids</caption><tr><td>1–2 bridesmaids</td><td>GH₵850 per person</td></tr><tr><td>More than 2 bridesmaids</td><td>GH₵700 per person</td></tr></table>
+<ul class="notes"><li>All prices are charged per person.</li><li>Prices cover THE FACE COURT coming to your preferred location, transportation and workmanship.</li><li>The stated prices apply to Legon and its surrounding environments.</li><li>Locations outside these areas or farther destinations attract an additional GH₵300 fee.</li></ul>
+<div class="btns"><a class="btn book" href="#booking" data-service="TFC Ultra Luxe Home – Regular Home Service">Book home service</a><a class="btn line book" href="#booking" data-service="TFC Ultra Luxe Home – Bridal Party">Book bridal party</a></div></div></article>
+<div class="cards">
+<article class="card"><figure class="photo arch" id="photo-8"><img src="img/p8.jpg" alt="Rose eyeshadow with winged liner"></figure><h3>Makeup Classes</h3><p>Personal makeup training to help you understand techniques and product application, and create your desired looks.</p>
+<div class="foot"><p class="price">GH₵2,500</p><a class="btn line book" href="#booking" data-service="Makeup Classes">Book this</a></div></article>
+<article class="card"><figure class="photo arch" id="photo-9"><img src="img/p9.jpg" alt="Beauty content shoot with hair rollers and pink satin"></figure><h3>Beauty Content</h3><p>Professional makeup services and creative beauty content for photography, social media and other visual projects.</p>
+<div class="foot"><p class="price">GH₵500</p><a class="btn line book" href="#booking" data-service="Beauty Content">Book this</a></div></article>
+<article class="card"><figure class="photo arch" id="photo-10"><img src="img/p10.jpg" alt="Glam with blush and two-tone glossy lips"></figure><h3>Custom Requests</h3><p>Personalised makeup for clients with specific beauty requirements or special occasions.</p>
+<div class="foot"><p class="price">GH₵400–600</p><a class="btn line book" href="#booking" data-service="Custom Request">Book this</a></div></article>
+</div></div></section>
+
+<section class="dark" id="philosophy"><div class="wrap two"><div class="frame"><figure class="photo arch" id="photo-11"><img src="img/p11.jpg" alt="Gold eye makeup look"></figure></div>
+<div class="stack"><p class="quote">Makeup should enhance your natural features, complement your individuality and reflect your personal style.</p><p class="slogan">THE FACE COURT</p></div></div></section>
+
+<section class="dark" id="booking"><div class="wrap two" style="align-items:start">
+<div class="stack"><h2>Your Seat at THE FACE COURT Awaits.</h2>
+<p>Choose your service, tell us when and where, and pay your deposit to secure your time, then send us your details on WhatsApp.</p>
+<div class="deposit stack" style="gap:8px"><h3>Booking confirmation</h3>
+<p>A GH₵50 non-refundable deposit confirms your appointment. Pay it securely with the booking form; your time is held for 15 minutes while you pay.</p><p>Monday to Saturday, 8am to 8pm. Sunday, 1pm to 8pm. Earlier or later times cost an extra GH₵100, paid with your balance.</p></div></div>
+<form id="form" novalidate>
+<label class="full">Full name<input id="name" required autocomplete="name"></label>
+<label class="full">Email (for your payment receipt)<input id="email" type="email" required autocomplete="email"></label>
+<label class="full">Preferred service<select id="service" required><option value="">Choose a service</option><option>TFC Soft Luxe Glam</option><option>TFC Ultra Full Glam</option><option>Photoshoot Makeup</option><option>TFC Ultra Luxe Home – Regular Home Service</option><option>TFC Ultra Luxe Home – Bridal Party</option><option>Makeup Classes</option><option>Beauty Content</option><option>Custom Request</option></select></label>
+<label>Appointment date<input id="date" type="date" required></label>
+<label>Appointment time<select id="time" required><option value="">Choose date and location first</option></select></label>
+<label class="full">Appointment location<select id="location" required><option value="">Choose a location</option><option>Studio session</option><option>Home service</option></select></label>
+<label class="full" id="addresswrap" hidden>Your home service location<input id="address" placeholder="e.g. East Legon, near A&amp;C Mall"></label>
+<label class="full">Number of clients<input id="clients" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+<label class="full">Additional requests<textarea id="notes" rows="3" placeholder="Allergies, skin sensitivities, an escort, the look you want"></textarea></label>
+<p class="msg full" id="msg" role="status"></p>
+<button type="submit" class="btn full" id="pay" style="border:0;cursor:pointer">Pay GH₵50 deposit</button>
+<a class="btn full" id="send" target="_blank" rel="noopener" hidden>Send my booking on WhatsApp</a>
+<button type="button" class="copy full" id="copyreq" hidden>Copy my booking message</button>
+</form></div></section>
+
+<section class="paper" id="policies"><div class="wrap">
+<div class="head"><h2>THE FACE COURT: Client Booking Policies</h2><p>Thank you for choosing THE FACE COURT! We appreciate your booking. To ensure a smooth and pleasant experience, kindly take a moment to read through our booking policies.</p></div>
+<div class="pol">
+<article><h3>Deposit &amp; Payment</h3><ul><li>All deposits are non-refundable and non-transferable.</li><li>A non-refundable deposit of GH₵50 is required to confirm your booking.</li><li>The remaining balance is to be paid on the day of the appointment.</li><li>Deposits are paid online when you book.</li></ul></article>
+<article><h3>Punctuality</h3><ul><li>A 15-minute grace period is allowed.</li><li>After the grace period, a lateness fee of GH₵100 applies.</li><li>Appointments may be automatically cancelled after an hour of lateness.</li></ul></article>
+<article><h3>Cancellation &amp; Rescheduling</h3><ul><li>Deposits are non-refundable in the event of a client cancellation.</li><li>Clients who wish to cancel are required to communicate in advance.</li><li>Rescheduling requests are subject to availability.</li></ul></article>
+<article><h3>Skin Sensitivity &amp; Allergies</h3><p>Kindly inform THE FACE COURT of any skin allergies, sensitivities or reactions to makeup products before your appointment.</p></article>
+<article><h3>Accompanying Guests</h3><p>Due to limited space, we advise clients to come alone. If you intend to bring an escort, kindly inform us in advance.</p></article>
+<article><h3>Photography &amp; Content</h3><ul><li>THE FACE COURT may request permission to take photographs or videos of completed looks for portfolio and social media purposes.</li><li>Clients have the right to decline.</li><li>Client photographs and videos will only be shared with their consent.</li></ul></article>
+</div>
+<p style="text-align:center;margin-top:36px">Thank you for your understanding and cooperation.<br>We look forward to giving you a beautiful experience!</p></div></section>
+
+<section id="contact"><div class="wrap stack center"><h2>Stay Connected.</h2>
+<p class="lead">Follow THE FACE COURT for makeup looks, beauty inspiration, transformations, behind-the-scenes content and updates.</p>
+<p>Instagram: handle coming soon<br>TikTok: <a href="https://www.tiktok.com/@the_facecourt" target="_blank" rel="noopener">@the_facecourt</a><br>Snapchat: <a href="https://www.snapchat.com/add/the_facecourt" target="_blank" rel="noopener">@the_facecourt</a></p>
+<a class="btn" href="https://www.tiktok.com/@the_facecourt" target="_blank" rel="noopener">Follow THE FACE COURT</a></div></section>
+</main>
+<footer><div class="wrap"><div class="fgrid">
+<div><p class="logo"><img src="img/mark.png" alt="">THE FACE COURT</p><p class="slogan">Where Beauty Rules.</p><p>Accra, Ghana</p></div>
+<div><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About</a><a href="#artist">Head Artist</a><a href="#services">Services</a><a href="#booking">Booking</a><a href="#policies">Policies</a><a href="#contact">Contact</a></div>
+<div><h3>Social Media</h3><span>Instagram</span><a href="https://www.tiktok.com/@the_facecourt" target="_blank" rel="noopener">TikTok</a><a href="https://www.snapchat.com/add/the_facecourt" target="_blank" rel="noopener">Snapchat</a></div>
+</div><p class="copyright">© 2026 THE FACE COURT. All Rights Reserved.</p></div></footer>
+<script>
+const $=id=>document.getElementById(id), nav=$('nav'), menu=$('menu');
+function setMenu(o){nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
+document.querySelectorAll('.book').forEach(a=>a.addEventListener('click',()=>{$('service').value=a.dataset.service;matchPlace();build()}));
+const d=new Date();$('date').min=d.toISOString().slice(0,10);
+function place(){const home=$('location').value==='Home service';$('addresswrap').hidden=!home;$('address').required=home;if(!home)$('address').value=''}
+function matchPlace(){if($('service').value.includes('Home'))$('location').value='Home service';place()}
+let asked=0;
+async function times(){const t=$('time'),n=++asked,date=$('date').value,loc=$('location').value;
+const say=x=>{t.replaceChildren(new Option(x,''))};
+if(!date||!loc)return say('Choose date and location first');
+say('Checking…');
+try{const r=await fetch(`/api/availability?date=${date}&clients=${encodeURIComponent($('clients').value)}&home=${loc==='Home service'?1:0}`);if(!r.ok)throw 0;const {slots}=await r.json();if(n!==asked)return;
+say(slots.length?'Choose a time':'No times left, try another date');
+slots.forEach(s=>t.add(new Option(s.time+(s.extra?` (+GH₵${s.extra})`:''),s.time)))}
+catch{if(n===asked)say('Could not load times, try again')}}
+['date','clients','location','service'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='service')matchPlace();if(i==='location')place();times()}));
+document.querySelectorAll('.book').forEach(a=>a.addEventListener('click',()=>{$('service').value=a.dataset.service;matchPlace();times()}));
+$('form').addEventListener('input',()=>{$('msg').textContent=''});
+$('form').addEventListener('submit',async e=>{e.preventDefault();
+const m=[...$('form').querySelectorAll('[required]')].find(x=>!x.value.trim()||!x.checkValidity());
+if(m){$('msg').textContent='Please check: '+m.closest('label').firstChild.textContent.toLowerCase()+'.';m.focus();return}
+const data={};['name','email','service','date','time','location','address','clients','notes'].forEach(i=>data[i]=$(i).value);
+$('pay').disabled=true;$('msg').textContent='Holding your time…';
+try{const r=await fetch('/api/hold',{method:'POST',body:JSON.stringify(data)}),j=await r.json();if(!r.ok)throw j.error;location.href=j.url}
+catch(err){$('pay').disabled=false;$('msg').textContent=typeof err==='string'?err:'Something went wrong. Please try again.';times()}});
+async function back(){const ref=new URLSearchParams(location.search).get('reference');if(!ref)return;
+$('booking').scrollIntoView();$('msg').textContent='Checking your payment…';
+try{const j=await(await fetch('/api/verify?reference='+encodeURIComponent(ref))).json(),b=j.booking;
+if(!b){$('msg').textContent='We could not confirm a payment yet. If money left your account, refresh this page or contact us with reference '+ref;return}
+const text=['Hello THE FACE COURT, I have paid my deposit.','','Name: '+b.name,'Service: '+b.service,'Date: '+b.date,'Time: '+b.time,'Location: '+b.location,b.address&&'Address: '+b.address,'Number of clients: '+b.clients,b.notes&&'Additional requests: '+b.notes,b.extra&&'Extra hours fee due: GH₵'+b.extra,'Payment reference: '+b.reference].filter(x=>x===''||x).join('\n');
+$('send').href='https://wa.me/233502766627?text='+encodeURIComponent(text);$('send').hidden=false;$('pay').hidden=true;$('copyreq').hidden=false;$('copyreq').onclick=e=>copy(text,e.target,()=>{$('msg').textContent=text});
+$('msg').textContent=j.status==='confirmed'?`Paid. Your time on ${b.date} at ${b.time} is booked. Send us your details below.`:'Your payment arrived, but that time is no longer free. Send us this message and we will arrange another time.'}
+catch{$('msg').textContent='Could not check your payment. Please refresh this page.'}}
+function copy(text,btn,fallback){const done=()=>{btn.textContent='Copied'};(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(done).catch(fallback)}
+$('copyreq').hidden=true;place();back();
+</script>
+
+</body>
+</html>
