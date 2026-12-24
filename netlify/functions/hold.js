@@ -21,8 +21,9 @@ export default async req => {
   const pay = await paystack('/transaction/initialize', {
     email: d.email, amount: R.deposit * 100, currency: 'GHS', reference,
     callback_url: new URL('/', req.url).href
-  }).catch(() => null);
+  }).catch(e => ({ message: e.message }));
   if (!pay?.status) {
+    console.error('Paystack refused:', pay?.message, '| key set:', !!process.env.PAYSTACK_SECRET_KEY);
     await updateDay(d.date, list => { const i = list.findIndex(b => b.reference === reference); if (i >= 0) list.splice(i, 1); return {}; });
     return json({ error: 'Payment could not start. Please try again.' }, 502);
   }
