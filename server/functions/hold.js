@@ -1,4 +1,4 @@
-import { env } from '../lib/env.js';
+import { env, names } from '../lib/env.js';
 import { randomUUID } from 'node:crypto';
 import { R, slots, interval, validDate } from '../lib/rules.js';
 import { updateDay, json } from '../lib/db.js';
@@ -28,7 +28,7 @@ export default async req => {
     await updateDay(d.date, list => { const i = list.findIndex(b => b.reference === reference); if (i >= 0) list.splice(i, 1); return {}; });
     // While testing (no key or a test key), show the reason on screen so it can be fixed from a phone.
     const key = env('PAYSTACK_SECRET_KEY') || '';
-    const why = !key ? ' Reason: PAYSTACK_SECRET_KEY is not set on this site.'
+    const why = !key ? ` Reason: PAYSTACK_SECRET_KEY is not set on this site. Settings found: ${names()}.`
       : !key.startsWith('sk_live_') ? ` Reason: ${key.startsWith('sk_test_') ? '' : key.startsWith('pk_') ? 'the saved value is a PUBLIC key (pk_). Use the secret key (sk_live_). ' : `the saved value does not start with sk_live_ (it is ${key.length} characters long${/[*•…]/.test(key) ? ' and contains hidden-character dots, so the masked key was copied' : ''}). `}${pay?.message || 'no reply from Paystack'}` : '';
     return json({ error: 'Payment could not start. Please try again.' + why }, 502);
   }
