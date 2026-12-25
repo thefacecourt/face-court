@@ -34,4 +34,3 @@ export default async req => {
   }
   return json({ url: pay.data.authorization_url });
 };
-export const config = { path: '/api/hold' };

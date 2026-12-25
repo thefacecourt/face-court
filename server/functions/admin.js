@@ -22,4 +22,3 @@ export default async req => {
     out.push(...(await readDay(d)).filter(b => b.status !== 'held').sort((a, b) => a.from - b.from));
   return json({ bookings: out });
 };
-export const config = { path: '/api/admin' };

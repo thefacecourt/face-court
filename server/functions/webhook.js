@@ -7,4 +7,3 @@ export default async req => {
   if (body?.event === 'charge.success') await confirm(body.data?.reference);
   return new Response('ok');
 };
-export const config = { path: '/api/webhook' };
