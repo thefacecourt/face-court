@@ -29,7 +29,7 @@ export default async req => {
     // While testing (no key or a test key), show the reason on screen so it can be fixed from a phone.
     const key = env('PAYSTACK_SECRET_KEY') || '';
     const why = !key ? ' Reason: PAYSTACK_SECRET_KEY is not set on this site.'
-      : !key.startsWith('sk_live_') ? ` Reason: ${key.startsWith('sk_test_') ? '' : 'the key does not start with sk_test_. '}${pay?.message || 'no reply from Paystack'}` : '';
+      : !key.startsWith('sk_live_') ? ` Reason: ${key.startsWith('sk_test_') ? '' : key.startsWith('pk_') ? 'the saved value is a PUBLIC key (pk_). Use the secret key (sk_live_). ' : `the saved value does not start with sk_live_ (it is ${key.length} characters long${/[*•…]/.test(key) ? ' and contains hidden-character dots, so the masked key was copied' : ''}). `}${pay?.message || 'no reply from Paystack'}` : '';
     return json({ error: 'Payment could not start. Please try again.' + why }, 502);
   }
   return json({ url: pay.data.authorization_url });
